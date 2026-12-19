@@ -657,14 +657,8 @@
             <div class="mock-frame" data-mock="1">
               <div>
                 <div class="mock-bar"><span class="m-dot"></span><span class="m-dot"></span><span class="m-dot"></span><span class="mock-url">codeflow-studio-app.vercel.app</span></div>
-                <div style="margin-top:18px; font-size:13px; color:#a1a1a6;">Execution Topology · Spring Boot + React</div>
-                <div class="mock-nodes">
-                  <div class="m-node"><strong>Client UI</strong>React / TS</div>
-                  <div class="m-node node-pulse"><strong>API Layer</strong>Controllers</div>
-                  <div class="m-node"><strong>Services</strong>Domain Logic</div>
-                  <div class="m-node"><strong>Security</strong>JWT / RBAC</div>
-                  <div class="m-node" style="border-color:rgba(48,209,88,0.5);"><strong>Repos</strong>JPA / Mongo</div>
-                  <div class="m-node"><strong>Audit</strong>Static Scans</div>
+                <div style="margin-top:14px; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,0.12); background:#0a0b0d;">
+                  <img src="assets/codeflow.png" alt="CodeFlow Studio live screenshot" style="width:100%; height:240px; object-fit:cover; object-position:top; display:block;" loading="lazy" />
                 </div>
               </div>
               <div style="font-family:var(--mono); font-size:12px; color:#2997ff;">ARCHITECTURE · Interactive Flow Visualizer</div>
@@ -801,7 +795,6 @@
           <p>Open to senior full-stack, cloud engineering, and high-craft product collaborations.</p>
           <div class="c-row">
             <button class="c-pill" id="copyEmail" type="button">raviattrash@gmail.com</button>
-            <a class="c-pill" href="tel:+916200323398">+91 6200323398</a>
             <a class="c-pill" href="https://www.linkedin.com/in/ravi-prasad-94ba60145/" target="_blank" rel="noopener">LinkedIn ›</a>
             <a class="c-pill" href="https://github.com/raviattrash-pro" target="_blank" rel="noopener">GitHub ›</a>
             <a class="c-pill" href="https://x.com/RaviPrasad31238/likes" target="_blank" rel="noopener">X ›</a>
@@ -877,53 +870,65 @@
     setTheme(saved === 'light' || saved === 'dark' ? saved : 'dark');
     themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
 
-    // All 12 Flagship Projects (shown directly!)
+    // All 12 Flagship Projects (shown directly with live screenshots & impact metrics!)
     const PROJECTS = [
       { year: '2026', cat: 'DEVTOOL', eyebrow: '#1 · Published on npm', name: 'grandmaster-dev',
+        impact: 'Live on npm registry · 13 modular engineering rulesets',
         desc: 'Staff Architect & DevSecOps kernel for AI coding tools — injects HLD/LLD structure, zero-trust security, PWA engines, canary flags, and circuit breakers into Cursor, Claude Code, Antigravity & Windsurf.',
         tags: ['JavaScript', 'npm', 'DevSecOps', 'AI'],
         github: 'https://github.com/raviattrash-pro/grandmaster-dev', live: 'https://www.npmjs.com/package/grandmaster-dev', liveLabel: 'Open on npm ↗' },
-      { year: '2026', cat: 'DEVTOOL', eyebrow: 'Developer Tool', name: 'codeflow-studio',
+      { year: '2026', cat: 'DEVTOOL', eyebrow: 'Developer Tool', name: 'codeflow-studio', img: 'assets/codeflow.png',
+        impact: '29 visual architecture tools · 7-hop tracing engine',
         desc: 'Visualizes Spring Boot and React codebases — execution flows, dependencies, architecture diagrams, and security checks in one place.',
         tags: ['TypeScript', 'React', 'Spring Boot'],
         github: 'https://github.com/raviattrash-pro/codeflow-studio', live: 'https://codeflow-studio-app.vercel.app', liveLabel: 'Live Demo ↗' },
-      { year: '2026', cat: 'FINTECH', eyebrow: 'FinTech PWA', name: 'marketpulse-terminal',
+      { year: '2026', cat: 'FINTECH', eyebrow: 'FinTech PWA', name: 'marketpulse-terminal', img: 'assets/marketpulse.png',
+        impact: 'Live NSE/BSE sector flow radar · installable PWA',
         desc: 'Indian financial terminal with real-time NSE/BSE intelligence, Smart Money Concepts, Benjamin Graham valuations, IPO research & advisory.',
         tags: ['TypeScript', 'Next.js', 'PWA'],
         github: 'https://github.com/raviattrash-pro/marketpulse-terminal', live: 'https://marketpulse-terminal.vercel.app', liveLabel: 'Live Demo ↗' },
-      { year: '2026', cat: 'SYSTEM', eyebrow: 'Enterprise ERP', name: 'vps',
+      { year: '2026', cat: 'SYSTEM', eyebrow: 'Enterprise ERP', name: 'vps', img: 'assets/vps.png',
+        impact: 'Full school ERP + dedicated Admin_VPS portal live on Vercel',
         desc: 'Full-stack School Management ERP with React, Spring Boot, JWT security, RBAC dashboards, academics, finance & attendance.',
         tags: ['React', 'Spring Boot', 'JWT'],
         github: 'https://github.com/raviattrash-pro/vps', live: 'https://vps-flame-chi.vercel.app', liveLabel: 'Live Demo ↗' },
       { year: '2026', cat: 'SYSTEM', eyebrow: 'Real-Time Messaging', name: 'nexus-chat',
+        impact: 'WebRTC peer call signaling + WebSockets + Google OAuth',
         desc: 'Messaging platform with Spring Boot, WebSockets, Google OAuth, WebRTC call signaling, MongoDB, and PWA support.',
         tags: ['TypeScript', 'WebSockets', 'WebRTC', 'MongoDB'],
         github: 'https://github.com/raviattrash-pro/nexus-chat', live: 'https://nexus-chat-tawny.vercel.app', liveLabel: 'Live Demo ↗' },
       { year: '2026', cat: 'DEVTOOL', eyebrow: 'EdTech · Forked', name: 'thinkswipe',
+        impact: 'Only 2026 repo with an external community fork on GitHub',
         desc: 'Swipe-based technical interview simulator covering DSA, System Design, and HR with AI evaluation, leaderboards & daily challenges.',
         tags: ['Java', 'AI Eval', 'PWA'],
         github: 'https://github.com/raviattrash-pro/thinkswipe', live: 'https://thinkswipe.vercel.app', liveLabel: 'Live Demo ↗' },
-      { year: '2026', cat: 'FINTECH', eyebrow: 'Culture × FinTech', name: 'shagun-tracker',
+      { year: '2026', cat: 'FINTECH', eyebrow: 'Culture × FinTech', name: 'shagun-tracker', img: 'assets/shagun.png',
+        impact: 'Bilingual Hindi/English wedding ledger live on Vercel',
         desc: 'Digital Indian wedding cash registry and reciprocity ledger replacing paper diaries and lost envelopes.',
         tags: ['TypeScript', 'FinTech', 'Vercel'],
         github: 'https://github.com/raviattrash-pro/shagun-tracker', live: 'https://shagun-tracker-seven.vercel.app', liveLabel: 'Live Demo ↗' },
       { year: '2026', cat: 'SYSTEM', eyebrow: 'Offline-First Vault', name: 'tuck-vault',
+        impact: '100% offline-first IndexedDB storage + Supabase sync',
         desc: 'Personal vault powered by Next.js 15, Dexie.js (IndexedDB), Supabase sync, Google OAuth 2.0, and PWA.',
         tags: ['Next.js 15', 'Dexie.js', 'Supabase'],
         github: 'https://github.com/raviattrash-pro/tuck-vault', live: 'https://tuck-vault.vercel.app', liveLabel: 'Live Demo ↗' },
       { year: '2026', cat: 'PRODUCT', eyebrow: 'Custom Domain', name: 'giftingapp',
+        impact: 'Deployed live on custom domain louvionhampers.com',
         desc: 'AI-powered corporate gifting platform with CRM, budget planning, personalized recommendations & checkout workflows.',
         tags: ['JavaScript', 'AI', 'E-Commerce'],
         github: 'https://github.com/raviattrash-pro/giftingapp', live: 'https://www.louvionhampers.com', liveLabel: 'louvionhampers ↗' },
       { year: '2026', cat: 'PRODUCT', eyebrow: '3D Studio', name: 'utsav-invite',
+        impact: '9+ luxury themes · Haveli walkthrough · Cartoon Studio',
         desc: 'Interactive digital invitation studio with 9+ luxury themes, Haveli walkthroughs, foil scratch reveals, QR badges & Cartoon Studio.',
         tags: ['React 19', 'Framer Motion', 'Canvas'],
         github: 'https://github.com/raviattrash-pro/utsav-invite', live: null },
       { year: '2026', cat: 'PRODUCT', eyebrow: '11 Indian Languages', name: 'deshvibes-status-maker',
+        impact: '25s animated canvas video export in 11 regional languages',
         desc: 'Creates 25-second animated WhatsApp statuses for National Days across 11 Indian languages with canvas animations & music.',
         tags: ['React', 'Canvas', 'i18n'],
         github: 'https://github.com/raviattrash-pro/deshvibes-status-maker', live: 'https://deshvibes-status-maker.vercel.app', liveLabel: 'Live Demo ↗' },
       { year: '2022', cat: 'SYSTEM', eyebrow: 'Origin Project', name: 'HomeRent',
+        impact: 'First full-stack Spring Boot + React build (Vercel & Pages)',
         desc: 'Full-stack tenant & rental management application built with React and Spring Boot — live on both Vercel & GitHub Pages.',
         tags: ['React', 'Spring Boot', 'REST API'],
         github: 'https://github.com/raviattrash-pro/HomeRent', live: 'https://home-rent-eta.vercel.app', liveLabel: 'Live Demo ↗' },
@@ -935,12 +940,14 @@
       pGrid.innerHTML = list.map((p) => `
         <article class="p-card">
           <div>
+            ${p.img ? `<div style="margin:-8px -8px 16px; border-radius:16px; overflow:hidden; border:1px solid var(--line); background:#0a0b0d;"><img src="${p.img}" alt="${p.name} live preview" style="width:100%; height:158px; object-fit:cover; object-position:top; display:block;" loading="lazy" /></div>` : ''}
             <div class="p-top">
               <span class="p-eyebrow">${p.eyebrow}</span>
               <span class="p-year">${p.year}</span>
             </div>
             <div class="p-title">${p.name}</div>
             <p class="p-desc">${p.desc}</p>
+            ${p.impact ? `<div style="margin-top:10px; font-family:var(--mono); font-size:11.5px; color:var(--green);">★ ${p.impact}</div>` : ''}
             <div class="p-tags">${p.tags.map((t) => `<span class="p-tag">${t}</span>`).join('')}</div>
           </div>
           <div class="p-actions">
