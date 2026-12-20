@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ravi Prasad — Resume</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta name="description" content="Interactive resume of Ravi Prasad — System Engineer at TCS & Full-Stack Software Engineer (Java, Spring Boot, React, TypeScript, AWS/Azure, GenAI)." />
+  <style>
+    :root {
+      --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, sans-serif;
+      --mono: ui-monospace, 'SF Mono', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+      --bg: #f5f5f7;
+      --paper: #ffffff;
+      --ink: #1d1d1f;
+      --ink-2: #515154;
+      --ink-3: #86868b;
+      --line: rgba(0, 0, 0, 0.1);
+      --accent: #0071e3;
+      --green: #1a7f37;
+    }
+    html[data-theme="dark"] {
+      --bg: #050608;
+      --paper: #111318;
+      --ink: #f5f5f7;
+      --ink-2: #a1a1a6;
+      --ink-3: #6e6e73;
+      --line: rgba(255, 255, 255, 0.12);
+      --accent: #2997ff;
+      --green: #30d158;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Action Bar (hidden when printing) */
+    .toolbar {
+      max-width: 860px; margin: 0 auto 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 18px; border-radius: 14px;
+      background: var(--paper); border: 1px solid var(--line);
+    }
+    .toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      height: 36px; padding: 0 15px; border-radius: 999px;
+      font-size: 13px; font-weight: 500; text-decoration: none;
+      border: 1px solid var(--line); background: transparent; color: var(--ink);
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+      font-family: inherit; transition: all 0.2s;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); color: #fff; }
+
+    /* Resume Sheet */
+    .sheet {
+      max-width: 860px; margin: 0 auto;
+      background: var(--paper); border: 1px solid var(--line);
+      border-radius: 18px; padding: 44px 48px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    .head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px;
+      padding-bottom: 20px; border-bottom: 1.5px solid var(--line);
+    }
+    .head h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+    .role { font-size: 15.5px; color: var(--accent); font-weight: 600; margin-top: 4px; }
+    .contacts {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 3px;
+      font-family: var(--mono); font-size: 12px; color: var(--ink-2);
+    }
+    .contacts a { color: var(--ink-2); text-decoration: none; }
+    .contacts a:hover { color: var(--accent); text-decoration: underline; }
+
+    section { margin-top: 24px; }
+    h2 {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+      padding-bottom: 6px; border-bottom: 1px solid var(--line); margin-bottom: 12px;
+    }
+
+    .summary { font-size: 14px; color: var(--ink-2); line-height: 1.62; }
+    .summary strong { color: var(--ink); font-weight: 600; }
+
+    .entry { margin-bottom: 16px; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+    }
+    .entry-title { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .entry-org { font-size: 13.5px; color: var(--ink-2); font-weight: 500; }
+    .entry-date { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
+    .bullets { list-style: none; margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+    .bullets li {
+      font-size: 13.5px; color: var(--ink-2); padding-left: 14px; position: relative; line-height: 1.5;
+    }
+    .bullets li::before { content: '•'; position: absolute; left: 0; color: var(--accent); }
+    .bullets strong { color: var(--ink); font-weight: 600; }
+
+    .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .proj {
+      padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+    .proj-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .proj-name { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--ink); text-decoration: none; }
+    .proj-name:hover { color: var(--accent); }
+    .proj-link { font-family: var(--mono); font-size: 11px; color: var(--accent); text-decoration: none; }
+    .proj-desc { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; line-height: 1.45; }
+    .proj-tech { font-family: var(--mono); font-size: 11px; color: var(--green); margin-top: 5px; }
+
+    .skills-grid { display: grid; grid-template-columns: 110px 1fr; gap: 6px 14px; font-size: 13.5px; }
+    .sk-k { font-weight: 700; color: var(--ink); }
+    .sk-v { color: var(--ink-2); }
+
+    @media (max-width: 680px) {
+      .sheet { padding: 28px 22px; }
+      .contacts { align-items: flex-start; }
+      .proj-grid, .skills-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Crisp 1-Page ATS Print Styles */
+    @media print {
+      @page { size: A4; margin: 12mm 13mm; }
+      html, html[data-theme="dark"] {
+        --bg: #fff; --paper: #fff; --ink: #111; --ink-2: #333; --ink-3: #555;
+        --line: #d4d4d8; --accent: #0b57d0; --green: #166534;
+      }
+      body { padding: 0; background: #fff; color: #111; }
+      .toolbar { display: none !important; }
+      .sheet {
+        max-width: 100%; border: none; border-radius: 0; padding: 0; box-shadow: none;
+      }
+      .head h1 { font-size: 24px; }
+      .role { font-size: 13px; }
+      section { margin-top: 14px; }
+      .proj-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .proj { padding: 8px 10px; border-radius: 6px; break-inside: avoid; }
+      .entry { break-inside: avoid; margin-bottom: 10px; }
+      a { color: #111 !important; text-decoration: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <a class="btn" href="./index.html">← Back to Portfolio</a>
+      <button class="btn" id="themeBtn" type="button">Light</button>
+    </div>
+    <div class="toolbar-right">
+      <a class="btn" href="https://drive.google.com/file/d/1QdI96o7n4oYSz7AHMCapN_ZpQ-8mw-UR/view?usp=sharing" target="_blank" rel="noopener">Original Drive PDF ↗</a>
+      <button class="btn btn-primary" id="printBtn" type="button">Download ATS PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="head">
+      <div>
+        <h1>Ravi Prasad</h1>
+        <div class="role">System Engineer · Full-Stack Software Engineer</div>
+        <div style="font-size:13px; color:var(--ink-3); margin-top:4px;">Kolkata &amp; Jharkhand, India · <span id="expSpan">5.5+ yrs experience</span></div>
+      </div>
+      <div class="contacts">
+        <a href="mailto:raviattrash@gmail.com">raviattrash@gmail.com</a>
+        <a href="https://raviattrash-pro.github.io/Portfolio/" target="_blank" rel="noopener">raviattrash-pro.github.io/Portfolio</a>
+        <a href="https://github.com/raviattrash-pro" target="_blank" rel="noopener">github.com/raviattrash-pro</a>
+        <a href="https://www.linkedin.com/in/ravi-prasad-94ba60145/" target="_blank" rel="noopener">linkedin.com/in/ravi-prasad-94ba60145</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p class="summary">
+        Full-Stack Software Engineer with <strong id="expPhrase">5+ years</strong> of production experience in
+        <strong>Java, Spring Boot, React.js, TypeScript, Cloud (AWS &amp; Azure), and GenAI automation</strong>.
+        Proven record modernizing enterprise rail &amp; manufacturing systems at <strong>TCS</strong> (cutting response latency,
+        automating manual toil by 70%, and accelerating cloud deployments by 40%). Author of <strong>58+ public GitHub repositories</strong>
+        (31 shipped in 2026) and the published npm package <strong>grandmaster-dev</strong>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <article class="entry">
+        <div class="entry-top">
+          <div><span class="entry-title">System Engineer</span> · <span class="entry-org">Tata Consultancy Services (Client: Belgium Rails)</span></div>
+          <span class="entry-date">2022 – Present · Kolkata, IN</span>
+        </div>
+        <ul class="bullets">
+          <li>Refactored core enterprise codebase serving 10K+ global professionals, cutting response times and improving usability by <strong>60%</strong>.</li>
+          <li>Implemented <strong>ignio automation</strong> workflows, reducing repetitive manual operations and boosting efficiency by <strong>70%</strong>.</li>
+          <li>Automated cloud CI/CD pipelines across services, delivering <strong>40% faster deployments</strong> and <strong>30% reduction in downtime</strong>.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-top">
+          <div><span class="entry-title">Assistant System Engineer</span> · <span class="entry-org">Tata Consultancy Services (Client: Tata Steel)</span></div>
+          <span class="entry-date">2021 – 2022 · India</span>
+        </div>
+        <ul class="bullets">
+          <li>Designed and implemented scalable backend microservices using <strong>Java &amp; Spring Boot</strong> and RESTful APIs.</li>
+          <li>Optimized existing code paths to improve speed, response times, and overall usability by <strong>40%</strong>.</li>
+          <li>Built dynamic, responsive frontend modules using <strong>React.js</strong> integrated cleanly with backend APIs.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Selected Flagship Projects (2026)</h2>
+      <div class="proj-grid">
+        <div class="proj">
+          <div class="proj-head">
+            <a class="proj-name" href="https://github.com/raviattrash-pro/grandmaster-dev" target="_blank" rel="noopener">grandmaster-dev</a>
+            <a class="proj-link" href="https://www.npmjs.com/package/grandmaster-dev" target="_blank" rel="noopener">npm ↗</a>
+          </div>
+          <p class="proj-desc">Published DevSecOps &amp; Staff Architect kernel injecting HLD/LLD, zero-trust security, and circuit breakers into AI coding tools.</p>
+          <div class="proj-tech">JavaScript · npm · AI DevTools · 13 Modules</div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head">
+            <a class="proj-name" href="https://github.com/raviattrash-pro/codeflow-studio" target="_blank" rel="noopener">codeflow-studio</a>
+            <a class="proj-link" href="https://codeflow-studio-app.vercel.app" target="_blank" rel="noopener">Live ↗</a>
+          </div>
+          <p class="proj-desc">Visual IDE &amp; execution flow debugger for Spring Boot 3 and React 19 with 29 architecture tools and security auditing.</p>
+          <div class="proj-tech">TypeScript · React 19 · Spring Boot</div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head">
+            <a class="proj-name" href="https://github.com/raviattrash-pro/marketpulse-terminal" target="_blank" rel="noopener">marketpulse-terminal</a>
+            <a class="proj-link" href="https://marketpulse-terminal.vercel.app" target="_blank" rel="noopener">Live ↗</a>
+          </div>
+          <p class="proj-desc">Indian financial terminal &amp; PWA with NSE/BSE flow radar, Smart Money Concepts, Graham DCF, and IPO research.</p>
+          <div class="proj-tech">TypeScript · Next.js · PWA · FinTech</div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head">
+            <a class="proj-name" href="https://github.com/raviattrash-pro/vps" target="_blank" rel="noopener">vps (School Management ERP)</a>
+            <a class="proj-link" href="https://vps-flame-chi.vercel.app" target="_blank" rel="noopener">Live ↗</a>
+          </div>
+          <p class="proj-desc">Full-stack ERP with JWT auth, role-based dashboards, academics, attendance, finance, and dedicated Admin_VPS portal.</p>
+          <div class="proj-tech">React · Spring Boot · JWT · Cloud</div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head">
+            <a class="proj-name" href="https://github.com/raviattrash-pro/nexus-chat" target="_blank" rel="noopener">nexus-chat</a>
+            <a class="proj-link" href="https://nexus-chat-tawny.vercel.app" target="_blank" rel="noopener">Live ↗</a>
+          </div>
+          <p class="proj-desc">Real-time messaging platform featuring WebSockets, WebRTC call signaling, Google OAuth, MongoDB, and PWA support.</p>
+          <div class="proj-tech">TypeScript · WebSockets · WebRTC · MongoDB</div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-head">
+            <a class="proj-name" href="https://github.com/raviattrash-pro/thinkswipe" target="_blank" rel="noopener">thinkswipe</a>
+            <a class="proj-link" href="https://thinkswipe.vercel.app" target="_blank" rel="noopener">Live ↗</a>
+          </div>
+          <p class="proj-desc">Swipe-based technical interview simulator for DSA, System Design &amp; HR with AI evaluation and external community fork.</p>
+          <div class="proj-tech">Java · AI Eval · PWA</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <span class="sk-k">Backend</span><span class="sk-v">Java, Spring Boot, REST APIs, JWT, OAuth 2.0, WebSockets, WebRTC, Node.js, Python</span>
+        <span class="sk-k">Frontend</span><span class="sk-v">TypeScript, JavaScript, React 19, Next.js 15, Tailwind CSS, HTML5, CSS3, PWA</span>
+        <span class="sk-k">Cloud &amp; DevOps</span><span class="sk-v">AWS, Azure, Docker, CI/CD, Git, GitHub Actions, ignio Automation, JIRA</span>
+        <span class="sk-k">Data &amp; AI</span><span class="sk-v">MySQL, MongoDB, Supabase, IndexedDB (Dexie.js), GenAI Workflows, AES-GCM Security</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-top">
+          <div><span class="entry-title">Bachelor of Engineering (B.E.)</span> · <span class="entry-org">C.V. Raman Global University</span></div>
+          <span class="entry-date">2017 – 2021 · CGPA: 9.13 / 10</span>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="entry-top">
+          <div><span class="entry-title">Higher Secondary School</span> · <span class="entry-org">DAV Public School</span></div>
+          <span class="entry-date">2015 – 2016 · 90%</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Dynamic experience since 2021-06-03
+    (() => {
+      const start = new Date('2021-06-03');
+      const now = new Date();
+      let y = now.getFullYear() - start.getFullYear();
+      let m = now.getMonth() - start.getMonth();
+      if (now.getDate() < start.getDate()) m--;
+      if (m < 0) { y--; m += 12; }
+      const dec = (y + m / 12).toFixed(1);
+      document.getElementById('expSpan').textContent = `${dec}+ yrs experience`;
+      document.getElementById('expPhrase').textContent = `${y} years and ${m} months`;
+    })();
+
+    // Theme toggle
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const setTheme = (t) => {
+      root.dataset.theme = t;
+      localStorage.setItem('rp-clean-theme', t);
+      themeBtn.textContent = t === 'dark' ? 'Light' : 'Dark';
+    };
+    const saved = localStorage.getItem('rp-clean-theme');
+    setTheme(saved === 'light' || saved === 'dark' ? saved : 'dark');
+    themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+    // ATS Print-to-PDF
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
